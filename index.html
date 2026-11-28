@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1018"><meta name="description" content="3D Seed Viewer - Minecraft seed keşif aracı">
+<title>3D Seed Viewer</title>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <a class="brand" href="#"><span class="logo">3D</span><span>SEED <b>VIEWER</b></span></a>
+  <div class="top-right"><span class="online"></span><span>WORLD ENGINE</span><span class="version">v1.1.0 · ENGINE BRIDGE</span></div>
+</header>
+<main class="layout">
+<aside class="panel">
+  <div class="overline">WORLD EXPLORER</div><h1>Yeni bir dünya<br>keşfet.</h1>
+  <p class="sub">Seed bilgilerini gir, araziyi oluştur ve kamerayla keşfet.</p>
+  <label for="seed">SEED</label>
+  <div class="seedline"><input id="seed" value="123456789"><button id="random" class="square" title="Rastgele seed">↻</button></div>
+  <div class="twocol">
+    <div><label for="edition">EDITION</label><select id="edition"><option value="java">Java</option><option value="bedrock">Bedrock</option></select></div>
+    <div><label for="version">VERSION</label><select id="version"><option>1.21.4</option><option>1.21.1</option><option>1.20.4</option><option>1.20.1</option></select></div>
+  </div>
+  <button id="generate" class="primary">DÜNYAYI OLUŞTUR <span>↗</span></button>
+  <div class="rule"></div>
+  <div class="heading">HARİTA KATMANLARI</div>
+  <label class="check"><span>Su seviyesi</span><input id="waterToggle" type="checkbox" checked></label>
+  <label class="check"><span>Chunk sınırları</span><input id="chunkToggle" type="checkbox"></label>
+  <label class="check"><span>Koordinat ızgarası</span><input id="gridToggle" type="checkbox"></label>
+  <label class="check"><span>Ağaçlar</span><input id="treesToggle" type="checkbox" checked></label>
+  <div class="rule"></div>
+  <div class="heading">BİYOM SORGUSU</div>
+  <div class="coordinates"><div style="grid-column:1/-1"><small>SEÇİLİ KONUMUN BİYOMU</small><b id="biomeInfo">WASM motoru bekleniyor…</b></div></div>
+  <div class="rule"></div>
+  <div class="heading">KONUM</div>
+  <div class="coordinates"><div><small>X</small><b id="cx">0</b></div><div><small>Y</small><b id="cy">—</b></div><div><small>Z</small><b id="cz">0</b></div></div>
+  <div class="jump"><input id="jumpX" type="number" placeholder="X"><input id="jumpZ" type="number" placeholder="Z"><button id="jump">GİT</button></div>
+  <p class="notice" id="engineNotice">Java biyom sorgusu için Cubiomes WASM derlemesi gerekir. 3D blok arazi şu an görsel prototiptir; gerçek chunk/mağara üretimi ve yapı koordinatları henüz etkin değildir. Bedrock motoru ayrıca geliştirilecektir.</p>
+</aside>
+<section class="stage">
+  <div id="viewport"></div>
+  <div class="stagebar"><div class="pill"><i></i> OVERWORLD <span>/</span> 3D VIEW</div><div class="actions"><button id="reset" title="Kamerayı sıfırla">⌖</button><button id="fullscreen" title="Tam ekran">⛶</button></div></div>
+  <div class="loader" id="loader">GENERATING WORLD...</div>
+  <div class="controls-hint">SOL TIK DÖNDÜR <b>·</b> SAĞ TIK KAYDIR <b>·</b> TEKERLEK YAKINLAŞTIR</div>
+  <div class="statusbar"><span id="seedInfo">SEED: 123456789</span><span id="editionInfo">JAVA EDITION</span><span id="blocksInfo">0 BLOK</span></div>
+</section>
+</main>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body></html>
