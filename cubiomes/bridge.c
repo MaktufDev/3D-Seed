@@ -1,7 +1,6 @@
 #include <stdint.h>
 #include "generator.h"
 #include "biomes.h"
-#include "mc.h"
 
 static Generator generator;
 static int initialized = 0;
